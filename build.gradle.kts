@@ -67,9 +67,9 @@ dependencies {
   // 10.1 release with no OSV advisory. GHSA-f525-44xv-f2qj, GHSA-9xv2-5v5q-p794,
   // GHSA-gcx9-497g-6cp6 and GHSA-h3x4-894j-xpx5 were fixed by 10.1.61.
   constraints {
-    testImplementation("org.apache.tomcat.embed:tomcat-embed-core:10.1.62")
-    testImplementation("org.apache.tomcat.embed:tomcat-embed-el:10.1.62")
-    testImplementation("org.apache.tomcat.embed:tomcat-embed-websocket:10.1.62")
+    testImplementation("org.apache.tomcat.embed:tomcat-embed-core:10.1.63")
+    testImplementation("org.apache.tomcat.embed:tomcat-embed-el:10.1.63")
+    testImplementation("org.apache.tomcat.embed:tomcat-embed-websocket:10.1.63")
   }
 }
 
