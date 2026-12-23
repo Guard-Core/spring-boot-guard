@@ -38,6 +38,13 @@ dependencies {
   // pinned guard-core-jvm includeBuild checkout (settings.gradle.kts).
   api(libs.guard.core)
   implementation(platform(libs.netty.bom))
+  constraints {
+    implementation(libs.reactor.core) {
+      because(
+          "Lettuce pulls in reactor-core 3.6, which has open advisories and no fixed release before 3.8.7",
+      )
+    }
+  }
 
   // Spring's Kotlin handler introspection (suspend-fun detection) requires kotlin-reflect at
   // runtime whenever a Kotlin handler or the Kotlin adapter classes are exercised.
@@ -63,13 +70,13 @@ dependencies {
   testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
   // The Boot 3.5.16 BOM manages Tomcat 10.1.55 (test scope only, not in the adapter POM).
-  // Boot 3.5 supports the Tomcat 10.1 line, so the pin stays on it; 10.1.62 is the newest
+  // Boot 3.5 supports the Tomcat 10.1 line, so the pin stays on it; 10.1.63 is the newest
   // 10.1 release with no OSV advisory. GHSA-f525-44xv-f2qj, GHSA-9xv2-5v5q-p794,
   // GHSA-gcx9-497g-6cp6 and GHSA-h3x4-894j-xpx5 were fixed by 10.1.61.
   constraints {
-    testImplementation("org.apache.tomcat.embed:tomcat-embed-core:10.1.62")
-    testImplementation("org.apache.tomcat.embed:tomcat-embed-el:10.1.62")
-    testImplementation("org.apache.tomcat.embed:tomcat-embed-websocket:10.1.62")
+    testImplementation("org.apache.tomcat.embed:tomcat-embed-core:10.1.63")
+    testImplementation("org.apache.tomcat.embed:tomcat-embed-el:10.1.63")
+    testImplementation("org.apache.tomcat.embed:tomcat-embed-websocket:10.1.63")
   }
 }
 
