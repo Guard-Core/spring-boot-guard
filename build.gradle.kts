@@ -38,7 +38,13 @@ dependencies {
   // pinned guard-core-jvm includeBuild checkout (settings.gradle.kts).
   api(libs.guard.core)
   implementation(platform(libs.netty.bom))
-  constraints { implementation(libs.reactor.core) { because("Lettuce pulls in reactor-core 3.6, which has open advisories and no fixed release before 3.8.7") } }
+  constraints {
+    implementation(libs.reactor.core) {
+      because(
+          "Lettuce pulls in reactor-core 3.6, which has open advisories and no fixed release before 3.8.7",
+      )
+    }
+  }
 
   // Spring's Kotlin handler introspection (suspend-fun detection) requires kotlin-reflect at
   // runtime whenever a Kotlin handler or the Kotlin adapter classes are exercised.
